@@ -37,6 +37,13 @@ th{background:var(--b);color:#fff;position:sticky;top:0}tr:nth-child(even){backg
 .oc dl{display:grid;grid-template-columns:minmax(110px,38%) 1fr;margin:0}.oc dt,.oc dd{margin:0;padding:6px 4px;border-bottom:1px solid #d5e0ec;overflow-wrap:anywhere}.oc dt{font-weight:700;color:var(--b)}
 @media(max-width:1150px){#md th{overflow-wrap:anywhere}#md td.nw{white-space:normal}}
 @media(max-width:900px){#md table{font-size:12px}#md th,#md td{padding:3px 2px}}
+
+/* ===== Tabel dapat digeser kiri/kanan (dan atas/bawah) ===== */
+.tw{overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;scrollbar-width:auto;scrollbar-color:var(--b) var(--soft)}
+.tw::-webkit-scrollbar{width:16px;height:16px}.tw::-webkit-scrollbar-track{background:var(--soft)}.tw::-webkit-scrollbar-thumb{background:var(--b);border-radius:8px;border:3px solid var(--soft)}
+.tw.dg{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.tw table{min-width:100%}
+#md th,#md td{min-width:120px}#md td.n{min-width:70px}#md th:first-child,#md td:first-child{min-width:48px}
 body.cap #bar{display:none}
 @media print{#bar{display:none}}
 </style></head><body>
@@ -49,9 +56,9 @@ body.cap #bar{display:none}
 <label><input type="checkbox" id="ak" checked style="width:24px;height:24px"> Hanya PBJT berstatus aktif</label>
 <button id="go" style="background:var(--b);color:#fff">▶ Analisis Data</button><button id="rs0">↺ Kembali ke Data Awal</button></div>
 <p class="note">Boleh memilih lebih dari satu file Excel (.xlsx, .xls) atau CSV sekaligus. File data PBB dan PBJT dikenali otomatis dan dianalisis WP yang memiliki lebih dari satu jenis pajak. File lain ditampilkan sebagai profil data umum. Semua data diproses di komputer Anda, tidak dikirim ke mana pun.</p>
-<p id="um" role="status"><b></b></p><div class="tw" style="max-height:260px"><table id="ft"></table></div></div>
+<p id="um" role="status"><b></b></p><div class="tw" tabindex="0" style="max-height:260px"><table id="ft"></table></div></div>
 <div class="sec" id="pf" style="display:none"><h2>Profil Data Unggahan</h2><div class="fl"><label for="ps">Lembar:</label><select id="ps"></select><label for="pc">Kolom:</label><select id="pc"></select></div>
-<p id="pst"></p><div class="g"><div class="c"><h3>10 nilai terbanyak</h3><div><canvas id="c9"></canvas></div></div><div><table id="pt"></table></div></div></div>
+<p id="pst"></p><div class="g"><div class="c"><h3>10 nilai terbanyak</h3><div><canvas id="c9"></canvas></div></div><div class="tw" tabindex="0"><table id="pt"></table></div></div></div>
 <div class="sec"><h2>Pilihan Tampilan</h2><div class="fl">
 <label for="fj">Jenis pajak:</label><select id="fj"><option value="-1">Semua WP</option><option value="0">Punya objek PBB</option><option value="1">Punya objek Hotel</option><option value="2">Punya objek Restoran</option><option value="3">Punya objek Hiburan</option><option value="4">Punya objek Parkir</option></select>
 <label for="fm">Jumlah jenis pajak:</label><select id="fm"><option value="0">Semua</option><option value="2">Tepat 2 jenis</option><option value="3">3 jenis atau lebih</option></select>
@@ -59,8 +66,8 @@ body.cap #bar{display:none}
 </div><p class="note">Pilihan di atas mengubah angka ringkasan, grafik jenis pajak, dan tabel. Grafik jenis tanah, kelurahan, dan tahun mencakup seluruh objek WP yang tampil.</p></div>
 <div class="sec"><h2>Angka Utama</h2><div class="kpi" id="kpi"></div></div>
 <div class="sec"><h2>Tabel Wajib Pajak</h2><div class="fl" style="margin-bottom:12px"><label for="q">Cari nama:</label><input id="q" placeholder="ketik nama WP" size="26"><span id="cnt"></span><span class="note">Klik baris mana saja untuk membuka rincian lengkap.</span></div>
-<div class="tw"><table><thead><tr><th>No</th><th>Nama WP</th><th>PBB</th><th>Hotel</th><th>Restoran</th><th>Hiburan</th><th>Parkir</th><th>Total</th><th>NJOP PBB (Rp)</th></tr></thead><tbody id="tb"></tbody></table></div></div>
-<div class="sec"><h2>Tabel Ringkas per Jenis Pajak</h2><table id="t2"></table></div>
+<div class="tw" tabindex="0"><table><thead><tr><th>No</th><th>Nama WP</th><th>PBB</th><th>Hotel</th><th>Restoran</th><th>Hiburan</th><th>Parkir</th><th>Total</th><th>NJOP PBB (Rp)</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+<div class="sec"><h2>Tabel Ringkas per Jenis Pajak</h2><div class="tw" tabindex="0"><table id="t2"></table></div></div>
 <div class="sec"><h2>Grafik dan Diagram</h2><div class="g">
 <div class="c"><h3>Jumlah objek menurut jenis pajak</h3><div><canvas id="c1"></canvas></div></div>
 <div class="c"><h3>Kombinasi jenis pajak yang dimiliki WP</h3><div><canvas id="c2"></canvas></div></div>
@@ -186,7 +193,7 @@ addEventListener('resize',fixTW);
 const KJ=['Jenis Pajak','Nama Op','Alamat Op','Status Op','Nopd New','Kelurahan','Tgl Daftar','Nama Wp','Npwpd New','Kategori Wp','Klasifikasi Pajak','Tarif','Telepon'],KP=['Nop','Jalan Op','Blok Kav No Op','Rt Op','Rw Op','Nm Wp','Total Luas Bumi','Total Luas Bng','Njop Total','Jns Bumi','Status Wp','Dasar Pencocokan'];
 const ix=(c,k)=>{const a=k.map(x=>c.indexOf(x)).filter(i=>i>=0);return a.length>=4?a:c.map((_,i)=>i)};
 function mt(cols,idx,rows,lim){const nm=idx.map(i=>/njop|luas/i.test(cols[i]));
- return `<div class="tw"><table><thead><tr><th>No</th>${idx.map(i=>`<th>${esc(cols[i])}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,lim).map((r,k)=>`<tr><td class="n">${k+1}</td>`+idx.map((i,j)=>{const v=r[i];return nm[j]&&/^-?\d+(\.\d+)?$/.test(v)?`<td class="n">${f(+v)}</td>`:(/^\d{12,}$/.test(v)?`<td class="nw">${esc(v)}</td>`:`<td>${esc(v)}</td>`)}).join('')+'</tr>').join('')}</tbody></table></div>`}
+ return `<div class="tw" tabindex="0"><table><thead><tr><th>No</th>${idx.map(i=>`<th>${esc(cols[i])}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,lim).map((r,k)=>`<tr><td class="n">${k+1}</td>`+idx.map((i,j)=>{const v=r[i];return nm[j]&&/^-?\d+(\.\d+)?$/.test(v)?`<td class="n">${f(+v)}</td>`:(/^\d{12,}$/.test(v)?`<td class="nw">${esc(v)}</td>`:`<td>${esc(v)}</td>`)}).join('')+'</tr>').join('')}</tbody></table></div>`}
 function mrender(){const q=$('mq').value.toLowerCase(),d=MW.d,m=r=>!q||r.join(' ').toLowerCase().includes(q),fj=d.pj.filter(m),fp=d.pb.filter(m),al=MW.all;
  $('mb').classList.toggle('all',al);$('ma').textContent=al?'Ringkas kolom':'Tampilkan semua kolom';
  $('nj').textContent=f(fj.length)+' objek';$('np').textContent=f(fp.length)+' objek';
@@ -219,4 +226,20 @@ $('pdf').onclick=async()=>{const b=$('pdf');b.textContent='Mohon tunggu...';docu
  p.save('Analisis_WP_Lebih_Dari_Satu_Jenis_Pajak.pdf')}catch(e){alert('Gagal membuat PDF. Pastikan terhubung internet.')}
  document.body.classList.remove('cap');b.textContent='📄 Simpan Layar ke PDF'};
 draw();st();resume();
+
+(function(){let el=null,x0=0,y0=0,sl=0,st=0,sc=1,mv=false;
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;
+ const t=e.target.closest&&e.target.closest('.tw');if(!t||e.target.closest('input,select,button,a'))return;
+ if(t.scrollWidth<=t.clientWidth&&t.scrollHeight<=t.clientHeight)return;
+ const r=t.getBoundingClientRect();sc=(r.width/t.offsetWidth)||1;
+ if(e.clientX-r.left-t.clientLeft*sc>t.clientWidth*sc||e.clientY-r.top-t.clientTop*sc>t.clientHeight*sc)return;
+ el=t;x0=e.clientX;y0=e.clientY;sl=t.scrollLeft;st=t.scrollTop;mv=false});
+addEventListener('pointermove',e=>{if(!el)return;const dx=e.clientX-x0,dy=e.clientY-y0;
+ if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;
+ if(!mv){mv=true;el.classList.add('dg');const g=getSelection();g&&g.removeAllRanges()}
+ el.scrollLeft=sl-dx/sc;el.scrollTop=st-dy/sc});
+const end=()=>{if(!el)return;el.classList.remove('dg');
+ if(mv){const h=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener('click',h,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',h,true),60)}
+ el=null;mv=false};
+addEventListener('pointerup',end);addEventListener('pointercancel',end)})();
 </script></body></html>
